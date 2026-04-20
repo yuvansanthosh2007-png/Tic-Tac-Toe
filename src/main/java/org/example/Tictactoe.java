@@ -1,31 +1,46 @@
 package org.example;
 
+import java.util.Random;
+
 public class Tictactoe {
+
+    static char humanSymbol;
+    static char computerSymbol;
+    static boolean isHumanTurn;
 
     public static void main(String[] args) {
 
-        char[][] board = new char[3][3];
+
+        tossToDecideFirstPlayer();
 
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
+        System.out.println("Human Symbol: " + humanSymbol);
+        System.out.println("Computer Symbol: " + computerSymbol);
+
+        if (isHumanTurn) {
+            System.out.println("Human plays first.");
+        } else {
+            System.out.println("Computer plays first.");
         }
-
-
-        printBoard(board);
     }
 
 
-    public static void printBoard(char[][] board) {
-        System.out.println("Tic-Tac-Toe Board:");
+    public static void tossToDecideFirstPlayer() {
+        Random random = new Random();
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
+
+        int toss = random.nextInt(2);
+
+        if (toss == 0) {
+
+            isHumanTurn = true;
+            humanSymbol = 'X';
+            computerSymbol = 'O';
+        } else {
+
+            isHumanTurn = false;
+            computerSymbol = 'X';
+            humanSymbol = 'O';
         }
     }
 }
