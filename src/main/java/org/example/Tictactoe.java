@@ -1,30 +1,30 @@
 package org.example;
 
-import java.util.Scanner;
-
 public class Tictactoe {
 
 
-    public static int getUserSlot() {
-        Scanner scanner = new Scanner(System.in);
-        int slot = -1;
+    public static int[] convertSlotToIndex(int slot) {
 
-        System.out.print("Enter a slot number (1-9): ");
+        int index = slot - 1;
 
-        if (scanner.hasNextInt()) {
-            slot = scanner.nextInt();
-        } else {
-            System.out.println("Invalid input! Please enter a number.");
-            scanner.next();
-        }
+        int row = index / 3;
+        int col = index % 3;
 
-        return slot;
+        return new int[]{row, col};
     }
 
 
     public static void main(String[] args) {
-        int userSlot = getUserSlot();
-        System.out.println("You selected slot: " + userSlot);
+        int slot = 5;
+
+        int[] position = convertSlotToIndex(slot);
+
+        System.out.println("Slot: " + slot);
+        System.out.println("Row: " + position[0]);
+        System.out.println("Column: " + position[1]);
     }
 }
+
+
+
 
