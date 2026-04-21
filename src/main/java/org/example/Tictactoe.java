@@ -1,46 +1,30 @@
 package org.example;
 
-import java.util.Random;
+import java.util.Scanner;
 
 public class Tictactoe {
 
-    static char humanSymbol;
-    static char computerSymbol;
-    static boolean isHumanTurn;
+
+    public static int getUserSlot() {
+        Scanner scanner = new Scanner(System.in);
+        int slot = -1;
+
+        System.out.print("Enter a slot number (1-9): ");
+
+        if (scanner.hasNextInt()) {
+            slot = scanner.nextInt();
+        } else {
+            System.out.println("Invalid input! Please enter a number.");
+            scanner.next();
+        }
+
+        return slot;
+    }
+
 
     public static void main(String[] args) {
-
-
-        tossToDecideFirstPlayer();
-
-
-        System.out.println("Human Symbol: " + humanSymbol);
-        System.out.println("Computer Symbol: " + computerSymbol);
-
-        if (isHumanTurn) {
-            System.out.println("Human plays first.");
-        } else {
-            System.out.println("Computer plays first.");
-        }
-    }
-
-
-    public static void tossToDecideFirstPlayer() {
-        Random random = new Random();
-
-
-        int toss = random.nextInt(2);
-
-        if (toss == 0) {
-
-            isHumanTurn = true;
-            humanSymbol = 'X';
-            computerSymbol = 'O';
-        } else {
-
-            isHumanTurn = false;
-            computerSymbol = 'X';
-            humanSymbol = 'O';
-        }
+        int userSlot = getUserSlot();
+        System.out.println("You selected slot: " + userSlot);
     }
 }
+
