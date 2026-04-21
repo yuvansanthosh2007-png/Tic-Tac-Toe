@@ -3,25 +3,36 @@ package org.example;
 public class Tictactoe {
 
 
-    public static int[] convertSlotToIndex(int slot) {
+    public static boolean isValidMove(char[][] board, int row, int col) {
 
-        int index = slot - 1;
 
-        int row = index / 3;
-        int col = index % 3;
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            System.out.println("Invalid move: Out of bounds!");
+            return false;
+        }
 
-        return new int[]{row, col};
+
+        if (board[row][col] != ' ') {
+            System.out.println("Invalid move: Cell already occupied!");
+            return false;
+        }
+
+        return true;
     }
 
 
     public static void main(String[] args) {
-        int slot = 5;
+        char[][] board = {
+                {'X', 'O', ' '},
+                {' ', 'X', ' '},
+                {'O', ' ', ' '}
+        };
 
-        int[] position = convertSlotToIndex(slot);
+        int row = 1;
+        int col = 1;
 
-        System.out.println("Slot: " + slot);
-        System.out.println("Row: " + position[0]);
-        System.out.println("Column: " + position[1]);
+        boolean result = isValidMove(board, row, col);
+        System.out.println("Is move valid? " + result);
     }
 }
 
